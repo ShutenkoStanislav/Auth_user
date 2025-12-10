@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% for review in reviews %}
+    <p>Заголовок: {{review.title}}</p>
+    <p>{{review.content}}</p>
+    <p>Дата: {{review.pub_date}}</p>
+
+
+{% endfor %}
+
+{% endblock %}
