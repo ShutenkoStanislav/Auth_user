@@ -8,4 +8,12 @@ class Review(models.Model):
     author = models.ForeignKey(User, on_delete=models.CASCADE)
     pub_date = models.DateTimeField()
 
+    def __str__(self):
+        return f"{self.title} - {self.author}"
+    
+    class Meta:
+        verbose_name = "Відгук"
+        verbose_name_plural = "Відгуки"
+        ordering = ["-pub_date"]
+
 

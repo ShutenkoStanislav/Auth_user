@@ -1,12 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-
-{% for review in reviews %}
-    <p>Заголовок: {{review.title}}</p>
-    <p>{{review.content}}</p>
-    <p>Дата: {{review.pub_date}}</p>
-
-
-{% endfor %}
+<table class="table table-striped-columns mb-0">
+    <thead class="bg-success text-white">
+        <tr>
+            <th><h1>Заголовок</h1></th>
+            <th><h1>Відгук</h1></th>
+            <th><h1>Дата написання</h1></th>
+        </tr>
+    </thead>
+<tbody>
+    {% for item in review %} 
+    <tr>
+        <td><h2>{{item.title}}</h2></td>
+        <td><h2>{{item.content}}</h2></td>
+        <td><h2>{{item.pub_date}}</h2></td>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
 
 {% endblock %}
