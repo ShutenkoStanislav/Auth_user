@@ -23,15 +23,18 @@ def add_review(request):
         form = ReviewForm(request.POST)
         if form.is_valid():
             review = form.save(commit=False)
-            review.user = request.user
+            review.author = request.user
             review.save()
             return redirect('home')
-        else:
-            form = ReviewForm()
-        return render(
-            request,
-            template_name='review/add_review.html',
-            context={'form': form}
-        )
+        
+    else:
+        form = ReviewForm()
+    
+    return render(
+        request,
+        template_name='review/add_review.html',
+        context={'form': form}
+    )
+    
 
 # Create your views here.
